@@ -229,6 +229,17 @@ html,body{background:#2b2040}
 #scrPause .row .btn .lb{font-size:16px}
 @media (orientation:landscape) and (max-height:520px){.btn.big .lb{font-size:22px}#bPlay .lb{font-size:26px}}
 
+
+.pkActs{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+@media (orientation:landscape) and (max-height:520px){
+ #scrPick{padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 8px)}
+ #scrPick .wrap{max-width:min(800px,100%);margin:auto}
+ #scrPick .panel.pick{flex-direction:row;align-items:center;gap:14px 16px;padding:10px 12px;max-height:calc(100vh - 16px);width:100%}
+ #scrPick .pick canvas{width:auto;max-width:min(420px,52vw);max-height:calc(100vh - 40px);height:auto;flex:0 1 auto}
+ #scrPick .pkActs{flex:1 1 200px;min-width:168px;max-width:380px;gap:8px}
+ #scrPick .pick .row{flex-wrap:nowrap}
+ #scrPick .pick .btn.big{min-height:56px;font-size:32px;padding-left:16px;padding-right:16px}
+}
 </style><!--zg-ld--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Find Kedim!", "url": "https://zaibgames.com/find-kedim/", "description": "Find Kedim! by Zaib: pinch, zoom and tap to spot the hidden cats in busy hand drawn Malaysian scenes: a kampung, a beach, a KL street, a wet market and a mosque courtyard. Start with 10 easy cats and work up to 36 sneaky ones. Glowing hints, a sticker album and a timed mode. Free and kid-friendly, for ages 4 and up.", "genre": "Hidden object", "applicationCategory": "Game", "operatingSystem": "Any", "gamePlatform": ["Web browser", "Mobile web browser"], "playMode": "SinglePlayer", "inLanguage": "en", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Zaib"}, "publisher": {"@type": "Organization", "name": "Games by Zaib", "url": "https://zaibgames.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "image": "https://zaibgames.com/find-kedim/og.jpg"}</script><!--/zg-ld-->
 </head>
 <body>
@@ -329,9 +340,9 @@ setInterval(tick,250);tick();}catch(e){}})();</script></div><!--/zg-info-->
 </div>
 <div id="scrPick" class="screen dim hidden">
  <div class="wrap"><div class="panel center pick"><canvas id="pkThumb" width="560" height="360"></canvas>
-  <div class="row"><button class="btn g big" id="pkRelax" aria-label="Play">▶</button><button class="btn o big" id="pkTimed" aria-label="Play against the clock"><i class="clk w"></i></button></div>
+  <div class="pkActs"><div class="row"><button class="btn g big" id="pkRelax" aria-label="Play">▶</button><button class="btn o big" id="pkTimed" aria-label="Play against the clock"><i class="clk w"></i></button></div>
   <div class="pkb" id="pkBest"></div>
-  <button class="btn w sm" id="pkBack" aria-label="Back">◀</button></div></div>
+  <button class="btn w sm" id="pkBack" aria-label="Back">◀</button></div></div></div>
 </div>
 <div id="scrAlbum" class="screen dim hidden">
  <div class="wrap wide">
